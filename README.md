@@ -11,6 +11,17 @@
 5. Revisá el encuadre antes de descargar. Los tres formatos comparten los estilos y guardan las posiciones de forma independiente. Cada placa de un carrusel tiene sus propios ajustes.
 6. Descargá la publicación en PNG, JPG o SVG. Para seguir editando después, guardá el proyecto en JSON.
 
+## Bordes y esquinas
+
+Abrí **Bordes y esquinas** en Publicaciones o Portadas. Usá **Separar** para ajustar las cuatro esquinas por separado o **Unir** para volver a un radio común.
+
+- **Foto** recorta la imagen y permite cambiar el radio, grosor, color, margen y estilo del borde. En un collage o carrusel, elegí la foto o placa en **Aplicar a**. **Estilo general** afecta a las que aún no personalizaste. **Aplicar a todas** reemplaza los ajustes individuales.
+- **Marco** modifica el contorno del diseño completo. El margen mantiene las proporciones. Podés dejar transparentes las esquinas y el margen en PNG o SVG. En JPG se usa el color de fondo.
+- **Texto** permite agregar una caja de color con opacidad, espacio interior, esquinas y borde. El contorno de las letras se ajusta por separado.
+- **Líneas** o **Panel** aparecen cuando la plantilla incluye esos elementos. Podés ocultar las líneas o cambiar su grosor, color y estilo.
+
+Los cambios se conservan al guardar el proyecto. Podés restablecer la sección activa sin perder el resto del diseño.
+
 ## Portadas
 
 1. Abrí **Portadas** y elegí **Subir video**. También podés probar el selector con el clip de muestra.
