@@ -2,6 +2,15 @@
 
 [Crear una portada para reel](https://degs03.github.io/altezza/#portadas) · [Abrir el estudio](https://degs03.github.io/altezza/)
 
+## Publicaciones
+
+1. Elegí una plantilla y un formato. Si usás Collage, activá **Texto y logo** en las opciones de pie para mostrar los textos.
+2. Tocá **Título**, **Antetítulo**, **Descripción** o **Contacto**, o seleccioná el texto en la imagen. Si dos textos se superponen, elegí el que querés mover en el panel.
+3. Arrastrá el texto con el dedo o el mouse. Las flechas del teclado lo mueven 1 px. Si mantenés Mayús, se mueve 10 px.
+4. Cambiá el tamaño con los puntos laterales, el deslizador o un valor en píxeles. Elegí la tipografía, el color y la alineación de cada texto por separado.
+5. Revisá el encuadre antes de descargar. Los tres formatos comparten los estilos y guardan las posiciones de forma independiente. Cada placa de un carrusel tiene sus propios ajustes.
+6. Descargá la publicación en PNG, JPG o SVG. Para seguir editando después, guardá el proyecto en JSON.
+
 ## Portadas
 
 1. Abrí **Portadas** y elegí **Subir video**. También podés probar el selector con el clip de muestra.

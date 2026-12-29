@@ -429,16 +429,16 @@ body.coverFocus #coverRoot .viewport{height:auto;flex:1}
 
 
 
-#covSelection{position:absolute;pointer-events:none;outline:1px solid #fbffff;outline-offset:4px;box-shadow:0 0 0 6px #082b3959}
-#covSelection i{display:none;position:absolute;pointer-events:auto;width:22px;height:22px;top:calc(50% - 11px);cursor:ew-resize;touch-action:none}
-#covSelection.resizable i{display:grid;place-items:center}
-#covSelection i:after{content:'';width:8px;height:8px;background:white;box-shadow:0 0 0 1px #174352;border-radius:50%}
-#covSelection i:hover:after{background:var(--gold)}
-#covSelection i:first-child{left:-16px}
-#covSelection i:last-child{right:-16px}
-#covSelection.vertical i{left:calc(50% - 11px);cursor:ns-resize}
-#covSelection.vertical i:first-child{top:-16px}
-#covSelection.vertical i:last-child{top:auto;bottom:-16px}
+:is(#covSelection,#postSelection){position:absolute;pointer-events:none;outline:1px solid #fbffff;outline-offset:4px;box-shadow:0 0 0 6px #082b3959}
+:is(#covSelection,#postSelection) i{display:none;position:absolute;pointer-events:auto;width:22px;height:22px;top:calc(50% - 11px);cursor:ew-resize;touch-action:none}
+:is(#covSelection,#postSelection).resizable i{display:grid;place-items:center}
+:is(#covSelection,#postSelection) i:after{content:'';width:8px;height:8px;background:white;box-shadow:0 0 0 1px #174352;border-radius:50%}
+:is(#covSelection,#postSelection) i:hover:after{background:var(--gold)}
+:is(#covSelection,#postSelection) i:first-child{left:-16px}
+:is(#covSelection,#postSelection) i:last-child{right:-16px}
+:is(#covSelection,#postSelection).vertical i{left:calc(50% - 11px);cursor:ns-resize}
+:is(#covSelection,#postSelection).vertical i:first-child{top:-16px}
+:is(#covSelection,#postSelection).vertical i:last-child{top:auto;bottom:-16px}
 #covPage:focus{outline:none}
 #covPage:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
 #covEditor .covFrame{margin:0 0 12px}
@@ -457,20 +457,20 @@ body.coverFocus #coverRoot .viewport{height:auto;flex:1}
 .covPixels span{padding-right:7px;color:var(--muted);font-weight:600}
 .covPixels input{min-width:0;width:100%;outline:none;padding:6px 0 6px 9px;font-size:13px}
 .covPixels:focus-within,.covCode:focus-within,.covType>input[type=text]:focus{border-color:#24757b;box-shadow:0 0 0 2px #23798515}
-#covScale{margin:0 0 9px}
-#covFit{margin:0 0 9px;font-size:11px}
+:is(#covScale,#postScale){margin:0 0 9px}
+:is(#covFit,#postFit){margin:0 0 9px;font-size:11px}
 .covPaint,.covAlign,.covRestore{display:flex;align-items:center;justify-content:space-between;gap:4px}
 .covPaint{margin-block:5px 11px}
 .covDot{width:24px;height:28px;border-radius:15px}
 .covDot:before{content:'';width:20px;height:20px;border-radius:50%;background:var(--paint);border:1px solid #0a304124;box-sizing:border-box}
 .covDot[aria-pressed=true]:before,.covDot:hover:before{outline:1.5px solid var(--accent);outline-offset:2px}
-#covAuto{font-size:11.5px;padding:5px 7px;border-radius:5px;color:var(--muted);border:1px solid var(--line)}
-#covAuto[aria-pressed=true]{color:var(--navy);border-color:#7da5a9;background:#e8f2f3}
+:is(#covAuto,#postAuto){font-size:11.5px;padding:5px 7px;border-radius:5px;color:var(--muted);border:1px solid var(--line)}
+:is(#covAuto,#postAuto)[aria-pressed=true]{color:var(--navy);border-color:#7da5a9;background:#e8f2f3}
 .covCode{padding:3px 5px;height:32px;gap:5px;width:93px}
-#covInk{width:22px;height:22px;cursor:pointer;padding:0;flex:none;border-radius:4px}
-#covInk::-webkit-color-swatch-wrapper{padding:0}
-#covInk::-webkit-color-swatch{border:1px solid #0c2d3821;border-radius:4px}
-#covHex{font:600 11.5px 'Chivo Mono',monospace;letter-spacing:-.3px;padding:0;border:0;outline:0;border-radius:0}
+:is(#covInk,#postInk){width:22px;height:22px;cursor:pointer;padding:0;flex:none;border-radius:4px}
+:is(#covInk,#postInk)::-webkit-color-swatch-wrapper{padding:0}
+:is(#covInk,#postInk)::-webkit-color-swatch{border:1px solid #0c2d3821;border-radius:4px}
+:is(#covHex,#postHex){font:600 11.5px 'Chivo Mono',monospace;letter-spacing:-.3px;padding:0;border:0;outline:0;border-radius:0}
 .covAlign .segments{padding:3px}
 .covAlign .segments button{min-height:28px;font-size:11.5px;padding:0 11px}
 .covAlign .ic{width:16px}
@@ -483,7 +483,7 @@ body.coverFocus #coverRoot .viewport{height:auto;flex:1}
 #covEditor .covFrame img{height:36px}
 .covType{padding:11px 0 8px}
 .covSettings{margin:9px 0 4px}
-.covTabs,#covScale,.covPaint{margin-bottom:7px}
+.covTabs,:is(#covScale,#postScale),.covPaint{margin-bottom:7px}
 .covRestore{margin-top:6px}
 }
 @media(max-width:850px){
@@ -499,6 +499,44 @@ body.coverFocus #coverRoot .viewport{height:auto;flex:1}
 .covDot{width:23px}
 .covDot:before{height:20px;width:20px}
 .covAlign .segments button{padding-inline:8px}
+}
+
+
+#preview{position:relative}
+#preview.postCanvas:focus-visible{outline:none}
+#preview.postCanvas:focus-visible:not(:has(#postSelection:not([hidden]))){outline:2px solid var(--accent)}
+#postSelection{z-index:1}
+.postTabs button{padding:0 5px;flex:1 1 auto;font-size:11.6px;letter-spacing:-.12px}
+.postTabs{gap:2px}
+.postType .covPaint{flex-wrap:nowrap}
+@media(min-width:851px) and (max-width:1220px),(max-width:365px){
+ .postType .covPaint{gap:3px}
+ .postType .covDot{width:21px;min-width:19px}
+ .postType .covDot:before{width:18px;height:18px}
+ .postType #postAuto{padding-inline:5px}
+ .postType .covCode{width:88px;gap:4px;padding-inline:4px}
+ .postType #postInk{width:19px}
+ .postType #postHex{font-size:11px}
+ .postType .covRestore button{font-size:11px}
+}
+@media(min-width:851px) and (max-width:990px){
+ #under{font-size:11px;padding:0 10px}
+ #under .ic{display:none}
+}
+#tools .postTheme{display:flex;justify-content:space-between;gap:12px}
+.postTheme .lbl{margin-bottom:9px}
+.postTheme .tone{padding-top:4px}
+.postTheme .segments .ic{width:16px}
+.postTheme .segments button{min-width:38px;min-height:27px}
+.postTheme .segments{padding:3px}
+#under{text-align:center}
+@media(max-width:1130px) and (min-width:851px),(max-width:365px){
+ .postTabs button{font-size:11px;padding:0 3px}
+}
+@media(max-width:850px){
+ .postType button,.postType select,.postType input{scroll-margin-top:calc(42svh + 50px);scroll-margin-bottom:105px}
+ .postTabs button{min-height:36px}
+ .postType .covAlign .segments button{min-height:32px}
 }
 #ecfDialog{--ecfPos:0%;padding:0;width:min(816px,95vw);max-width:95vw;max-height:96vh;max-height:96dvh;overscroll-behavior:contain;color:var(--ink);background:#fff;border:0;outline:none}
 #ecfDialog::backdrop{background:#021721b3}
@@ -2086,10 +2124,15 @@ function design(t,format,mode='live'){
   return `<svg x="${x}" y="${y}" width="${w}" height="${h}" overflow="hidden"><image href="${urlOf(p.ref,full)}" x="${(w-bw)*pan.x/100}" y="${(h-bh)*pan.y/100}" width="${bw}" height="${bh}" preserveAspectRatio="none"/></svg>`
  }
  const brand=(x,y,w,kind='logo',c=lc)=>t.showLogo?logo(kind,c,x,y,w):''
- const title=(x,y,w,h,sz,opts={})=>txt(f.title,x,y,w,h,sz*t.scale/100,fg,{bold:true,align:a,lines:2,...opts})
- const tag=(x,y,w,c=accent,opts={})=>txt(f.tag,x,y,w,48,27,c,{ls:.2,weight:780,align:a,...opts})
- const detail=(x,y,w,h=50,c=fg,opts={})=>txt(f.detail,x,y,w,h,33,c,{body:true,weight:530,align:a,...opts})
- const contact=(x,y,w,c=fg,align='end')=>txt(f.contact,x,y,w,42,27,c,{align,body:true,weight:650,ls:.025})
+ const slots={}
+ const layer=(k,x,y,w,h,base,color,opts)=>{
+  slots[k]={x,y,w,h,base:Math.round(base),color,align:a,leading:1.02,keepWidth:true,...opts}
+  return ''
+ }
+ const title=(x,y,w,h,sz,opts={})=>layer('title',x,y,w,h,sz*t.scale/100,fg,{lines:2,...opts})
+ const tag=(x,y,w,c=accent,opts={})=>layer('tag',x,y,w,48,27,c,{ls:.2,weight:780,...opts})
+ const detail=(x,y,w,h=50,c=fg,opts={})=>layer('detail',x,y,w,h,33,c,{body:true,weight:530,ls:0,...opts})
+ const contact=(x,y,w,c=fg,align='end')=>layer('contact',x,y,w,42,27,c,{align,body:true,weight:650,ls:.025})
  const foot=(y,withMark=true)=>{
   let has=t.showLogo&&withMark,r=a==='end',x=r&&has?395:66,w=has?617:948
   return tag(x,y+36,w)+title(x,y+97,w,116,116,{lines:1})+detail(x,y+229,w,47,fg)+brand(r?66:751,y+74,262)+contact(r?66:751,y+216,262,accent,'middle')
@@ -2144,6 +2187,13 @@ function design(t,format,mode='live'){
   if(t.id==='firma'||t.id==='contacto')frame=[0,0,W,H]
   const [ox,oy,ww,hh]=frame
   S+=stampSVG(db.wm,ww,hh,full,live,ox,oy)
+ }
+ // Render every editable field over the complete design, even when dragged out of its original frame.
+ if(live){postAreas={};postSlots=slots}
+ for(const k of postKeys){
+  if(!slots[k])continue
+  const l=postLayer(f,k)
+  S+=studioText(f[k],k,slots[k],l,l.places[format]||{},H,live?postAreas:null)
  }
  return wrapSVG(W,H,S,full)
 }
@@ -2437,7 +2487,7 @@ function record(key=''){
 }
 function travel(from,to){
  if(!from.length)return
- to.push(clone(db));db=from.pop();changed=true;lastEdit='';refresh()
+ to.push(clone(db));db=from.pop();changed=true;lastEdit='';refresh(db.mode==='post')
 }
 $('undo').onclick=()=>travel(hist,future);$('redo').onclick=()=>travel(future,hist)
 $$('i[data-i]').forEach(x=>x.outerHTML=ic(x.dataset.i))
@@ -2463,6 +2513,8 @@ function side(){
  }
 }
 function preview(){
+ $('preview').classList.toggle('postCanvas',db.mode==='post')
+ if(iswm())$('preview').setAttribute('aria-label','Vista previa. Usá las flechas para mover la marca de agua.')
  if(isVideo()){videoPreview();return}
  regions=[];stampArea=null;let w=1080,h=heights[db.fmt],markup,sample
  const t=cur()
@@ -2475,10 +2527,10 @@ function preview(){
   sample=t.id==='carrusel'?!!active()?.sample:t.photos.some(p=>media[p.ref].sample)
  }
  $('preview').style.setProperty('--ratio',w/h);$('preview').innerHTML=markup
- $('preview').classList.toggle('draggable',iswm()?!db.wm.tile:t.photos.length>0||t.stamp)
+ $('preview').classList.toggle('draggable',iswm()?!db.wm.tile:t.photos.length>0||t.stamp||!!postAreas.title)
  $('measure').innerHTML=`<span>${w} × ${h} px</span>${sample?'<span>Foto de muestra · IA</span>':''}`
- let hint=iswm()?(db.wm.tile?'La trama se adapta a cada foto':'Arrastrá la marca para ubicarla'):t.photos.length?'Arrastrá la foto para encuadrar':'Editá el texto a tu gusto'
- $('under').innerHTML=ic(iswm()||t.photos.length?'Move':'Type',15)+hint
+ if(iswm())$('under').innerHTML=ic('Move',15)+(db.wm.tile?'La trama se adapta a cada foto':'Arrastrá la marca para ubicarla')
+ else postOverlay()
  $('zip').disabled=iswm()&&db.batch.length<2
  $('ziptext').textContent=iswm()?'Descargar lote en ZIP ('+db.batch.length+')':t.id==='carrusel'?'Descargar carrusel en ZIP':'Los 3 tamaños en ZIP'
  $('dltext').textContent=iswm()?'Descargar foto':t.id==='carrusel'?'Descargar placa':'Descargar'
@@ -2516,17 +2568,16 @@ function tools(keep=false){
  }else{
  let f=currentFields(t),colless=t.id==='collage'&&t.foot!=='data'
  s=mediaPanel(t)
- if(!colless){
- s+=`<div class="fields">${Object.entries(fieldInfo).map(([k,[l,max]])=>`<label>${l}<input type="text" autocomplete="off" maxlength="${max}" id="field-${k}" data-field="${k}" value="${esc(f[k])}" placeholder="Opcional"></label>`).join('')}</div>`
- }
- s+=`<div class="designstyles">${lbl('Estilo')}<div class="stylebox">
- <div class="tone">${[['ink','Azul petróleo'],['paper','Marfil']].map(([k,l])=>`<button aria-label="${l}" title="${l}" data-key="theme" data-val="${k}" aria-pressed="${t.theme===k}"><i class="${k}"></i></button>`).join('')}</div>
- ${colless?'':choices('align',[['start','Izquierda','AlignLeft'],['middle','Centro','AlignCenter'],['end','Derecha','AlignRight']],t.align)}
- </div></div>
- ${framed('Más ajustes','SlidersHorizontal',(colless?'':range('scale','Tamaño del título',t.scale,50,125)+toggle('showLogo','Mostrar logo de la plantilla',t.showLogo))+toggle('stamp','Agregar marca de agua',t.stamp)+btn('goWM','Stamp','Configurar marca de agua','','quiet'),'extra')}
+ if(!colless)s+=postPanel(f)
+ s+=`<div class="designstyles postTheme">
+ <div>${lbl('Paleta de la plantilla')}<div class="tone">${[['ink','Azul petróleo'],['paper','Marfil']].map(([k,l])=>`<button aria-label="${l}" title="${l}" data-key="theme" data-val="${k}" aria-pressed="${t.theme===k}"><i class="${k}"></i></button>`).join('')}</div></div>
+ ${colless?'':`<div>${lbl('Distribución')}${choices('align',[['start','Izquierda','AlignLeft'],['middle','Centro','AlignCenter'],['end','Derecha','AlignRight']],t.align)}</div>`}
+ </div>
+ ${framed('Más ajustes','SlidersHorizontal',(colless?'':toggle('showLogo','Mostrar logo de la plantilla',t.showLogo))+toggle('stamp','Agregar marca de agua',t.stamp)+btn('goWM','Stamp','Configurar marca de agua','','quiet'),'extra')}
  ${btn('copyPanel','MessageSquareText','Texto para publicar'+ic('ChevronRight',16),'','linebtn')}`
  }
  $('tools').innerHTML=s
+ if(!iswm())postBind()
  if(isVideo()){$('use').remove();videoControls()}
  for(const id of opened)if($(id))$(id).open=true
  if(!iswm()&&t.photos.length){
@@ -2577,7 +2628,7 @@ $('formats').onclick=e=>{const b=e.target.closest('button');if(b){lastEdit='';db
 $('type').onchange=e=>db[iswm()?'wmFormat':'format']=e.target.value
 $('tools').oninput=e=>{
  const target=e.target,{field,range:k,toggle:key}=target.dataset,t=cur()
- if(field){record(field);currentFields(t)[field]=target.value}
+ if(field){record(postContext+'-'+field);currentFields(t)[field]=target.value;postSelected=postPriority=field}
  else if(k){
   record('range'+k)
   let v=+target.value;target.style.setProperty('--fill',100*(v-Number(target.min))/(target.max-target.min)+'%');$('val-'+k).value=v+target.dataset.unit
@@ -2594,6 +2645,7 @@ function useRef(ref){
  if(cur().photos[cur().idx].ref!==ref)cur().photos[cur().idx]=makePhoto(ref);db.mode='post';refresh()
 }
 $('tools').onclick=e=>{
+ if(e.target.closest('.postType'))return
  const b=e.target.closest('button');if(!b)return
  const {key,val,idx,pos}=b.dataset,t=cur(),m=db.wm
  if(key){
@@ -2625,7 +2677,7 @@ $('tools').onclick=e=>{
  tools(true);preview()
 }
 $('reset').onclick=()=>{
- record();if(iswm())db.wm=wmDefaults();else db.states[db.id]=defaults(specs.find(s=>s.id===db.id))
+ record();if(iswm())db.wm=wmDefaults();else {resetPostText();db.states[db.id]=defaults(specs.find(s=>s.id===db.id))}
  refresh();note('Ajustes restablecidos. Podés deshacer el cambio.')
 }
 function setExpand(v){
@@ -2642,6 +2694,7 @@ $('preview').onpointerdown=e=>{
  if(e.button!==0||drag)return
  const r=$('preview').getBoundingClientRect(),w=isVideo()?clip().width:iswm()?active().w:1080,h=isVideo()?clip().height:iswm()?active().h:heights[db.fmt],s=w/r.width,
  x=(e.clientX-r.x)*s,y=(e.clientY-r.y)*s,t=cur(),m=db.wm
+ if(db.mode==='post'&&postDown(e,x,y,s))return
  let obj,dx,dy
  if(iswm()||stampArea&&!m.tile&&x>=stampArea[0]&&x<=stampArea[0]+stampArea[2]&&y>=stampArea[1]&&y<=stampArea[1]+stampArea[3]){
   if(m.tile)return
@@ -2656,6 +2709,7 @@ $('preview').onpointerdown=e=>{
 }
 $('preview').onpointermove=e=>{
  if(!drag||drag.pointer!==e.pointerId)return
+ if(drag.text)return postMove(drag,e)
  let {x,y,dx,dy,obj,s,xx,yy}=drag
  if(!drag.started&&Math.hypot(e.clientX-x,e.clientY-y)<2)return
  if(obj!==db.wm&&Math.abs(dx)<2&&Math.abs(dy)<2){
@@ -2676,10 +2730,12 @@ document.addEventListener('keydown',e=>{
  if(db.mode==='icons'&&!(e.ctrlKey||e.metaKey))return
  if(db.mode==='covers'&&e.key==='Escape'){document.body.classList.remove('coverFocus');return}
  if(e.key==='Escape'&&expanded){setExpand(false);return}
+ if(db.mode==='post'&&e.key==='Escape'){postPriority=null;postSelect(null);return}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();$('save').click();return}
  if(db.mode==='icons'||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return
  if((e.ctrlKey||e.metaKey)&&['z','y'].includes(e.key.toLowerCase())){e.preventDefault();$(e.key.toLowerCase()==='y'||e.shiftKey?'redo':'undo').click()}
  if(e.target===$('preview')&&e.key.startsWith('Arrow')){
+  if(db.mode==='post'&&postNudge(e))return
   let o=iswm()?db.wm:cur().photos[cur().idx]?.[db.fmt];if(!o)return
   e.preventDefault();record('nudge');let key=['ArrowUp','ArrowDown'].includes(e.key)?'y':'x'
   o[key]=clamp(o[key]+(['ArrowUp','ArrowLeft'].includes(e.key)?-1:1)*(e.shiftKey?5:1)*(iswm()?1:-1),0,100);tools(true);preview()
@@ -3267,15 +3323,18 @@ function covSwitchTemplate(c,i){
  covRender(true)
 }
 const covMeasure=document.createElement('canvas').getContext('2d')
-// Bounds and baselines are in the same 1080 × 1920 coordinate system for every preview and export.
+// One layout calculation drives the editable bounds, thumbnails and final files.
 function covDrawLayer(c,i,k,slot,live){
- const l=c.lettering[k],position=covPlaceOf(c,k,i),text=c[k].trim().toLocaleUpperCase('es')
+ return studioText(c[k],k,slot,c.lettering[k],covPlaceOf(c,k,i),1920,live?coverAreas:null)
+}
+function studioText(content,k,slot,l,position,H,areas){
+ const text=slot.body?content.trim():content.trim().toLocaleUpperCase('es')
  let {x,y,w,h,base,color,second,align,lines=1,bottom=false,turn=false}=slot
  const title=k==='title',face=covFamilies[l.font==='auto'?covDefaultFace(k):l.font]
  if(l.align!=='auto')align=l.align
- const tracking=title?(face.family==='Barlow'?-.018:0):turn ? .22 : .17
- const manual=l.size!==null,limit=turn?1904:1064,limitH=turn?1064:1904
- const weight=turn&&face.family==='Manrope'?740:face.weight
+ const tracking=slot.ls??(title?(face.family==='Barlow'?-.018:0):turn ? .22 : .17)
+ const manual=l.size!==null,limit=turn?H-16:1064,limitH=turn?1064:H-16
+ const weight=face.family==='Manrope'?(slot.weight??(turn?740:face.weight)):face.weight
  const ctx=covMeasure
  let size=l.size??base,rows=[],step,asc,desc,bx,by,bw,bh,baseline,ax
  const blank=!text
@@ -3289,7 +3348,7 @@ function covDrawLayer(c,i,k,slot,live){
   ctx.font=weight+' '+size+'px "'+face.family+'"'
   const ls=size*tracking
   const measure=t=>ctx.measureText(t).width+Math.max(0,Array.from(t).length-1)*ls
-  const maxW=manual?Math.max(w,limit-2*Math.min(50,x)):w
+  const maxW=manual&&!slot.keepWidth?Math.max(w,limit-2*Math.min(50,x)):w
   const target=manual?Math.min(limit,Math.max(maxW,...text.split(/\s+/).map(measure))):w
   rows=[]
   let line=''
@@ -3301,12 +3360,12 @@ function covDrawLayer(c,i,k,slot,live){
    }else line=line?line+' '+word:word
   }
   rows.push(line)
-  step=size*(title?1.02:1.17)
+  step=size*(slot.leading??(title?1.02:1.17))
   asc=size*(title ? .72 : .78);desc=size*(title ? .03 : .21)
   if(!manual&&(rows.length>lines||rows.some(row=>measure(row)>w)||(rows.length-1)*step+asc+desc>h)&&size>1){size=advance(false);continue}
   const a=align==='start'?0:align==='middle' ? .5 : 1
   ax=a*w
-  baseline=bottom?h-desc-(rows.length-1)*step:(h+asc-desc-(rows.length-1)*step)/2
+  baseline=bottom?h-desc-(rows.length-1)*step:slot.top?asc:(h+asc-desc-(rows.length-1)*step)/2
   bx=by=Infinity
   let right=-Infinity,low=-Infinity
   rows.forEach((row,r)=>{
@@ -3324,9 +3383,9 @@ function covDrawLayer(c,i,k,slot,live){
  const width=turn?bh:bw,height=turn?bw:bh
  let left=turn?x+by:x+bx,top=turn?y+w-bx-bw:y+by
  if(position.x!=null)left=position.x/100*(1080-width)
- if(position.y!=null)top=position.y/100*(1920-height)
- left=clamp(left,0,1080-width);top=clamp(top,0,1920-height)
- if(live)coverAreas[k]={x:left,y:top,w:width,h:height,size,color,blank,turn}
+ if(position.y!=null)top=position.y/100*(H-height)
+ left=clamp(left,0,1080-width);top=clamp(top,0,H-height)
+ if(areas)areas[k]={x:left,y:top,w:width,h:height,size,color,blank,turn}
  if(blank)return ''
  const origin=turn?'translate('+left+' '+(top+height)+') rotate(-90)':'translate('+left+' '+top+')'
  return `<g data-letter="${k}" transform="${origin}" font-family="${face.family}" font-size="${size}" font-weight="${weight}" text-anchor="${align}" letter-spacing="${size*tracking}">${rows.map((row,r)=>`<text x="${ax-bx}" y="${baseline+r*step-by}" fill="${l.color==='auto'?(r&&second?second:color):l.color}">${esc(row)}</text>`).join('')}</g>`
@@ -3338,38 +3397,45 @@ function covTextTools(c){
  <div class="segments covTabs">${Object.entries(covNames).map(([k,name])=>`<button data-layer="${k}" aria-controls="cov${k==='title'?'Title':'Label'}">${name}</button>`).join('')}</div>
  <input id="covTitle" type="text" maxlength="66" value="${esc(c.title)}" aria-label="Título" placeholder="Escribí un título">
  <input id="covLabel" type="text" maxlength="52" value="${esc(c.label)}" aria-label="Subtítulo" placeholder="Escribí un subtítulo">
- <div class="covSettings">
- <label>Tipografía<select id="covFont">${Object.entries(covFamilies).map(([k,f])=>`<option value="${k}">${f.name}</option>`).join('')}</select></label>
- <label>Tamaño<div class="covPixels"><input id="covPx" type="number" min="10" step="1" inputmode="numeric" aria-label="Tamaño en píxeles"><span>px</span></div></label>
- </div>
- <input id="covScale" type="range" min="10" step="1" aria-label="Tamaño del texto">
- <small id="covFit" hidden></small>
- <div class="covPaint"><span>Color</span><button id="covAuto" title="Usar los colores de la plantilla">Auto</button>
- ${covPalette.map(([value,name])=>`<button class="covDot" data-paint="${value}" style="--paint:${value}" aria-label="${name}" title="${name}"></button>`).join('')}
- <div class="covCode"><input id="covInk" type="color" aria-label="Elegir color personalizado" title="Elegir color personalizado"><input id="covHex" type="text" aria-label="Color hexadecimal" maxlength="7" spellcheck="false" autocapitalize="characters"></div></div>
- <div class="covAlign"><span>Alineación</span>${choices('text-align',[['auto','Auto'],['start','Izquierda','AlignLeft'],['middle','Centro','AlignCenter'],['end','Derecha','AlignRight']],'auto')}</div>
- <div class="covRestore">${btn('covRestorePlace','Crosshair','Restablecer posición','','quiet')}${btn('covRestoreType','RotateCcw','Restablecer estilo','','quiet')}</div>
+ ${typeControls('cov')}
  </section>`
 }
+function typeControls(prefix){
+ return ` <div class="covSettings">
+ <label>Tipografía<select id="${prefix}Font">${Object.entries(covFamilies).map(([k,f])=>`<option value="${k}">${f.name}</option>`).join('')}</select></label>
+ <label>Tamaño<div class="covPixels"><input id="${prefix}Px" type="number" min="10" step="1" inputmode="numeric" aria-label="Tamaño en píxeles"><span>px</span></div></label>
+ </div>
+ <input id="${prefix}Scale" type="range" min="10" step="1" aria-label="Tamaño del texto">
+ <small id="${prefix}Fit" hidden></small>
+ <div class="covPaint"><span>Color</span><button id="${prefix}Auto" title="Usar los colores de la plantilla">Auto</button>
+ ${covPalette.map(([value,name])=>`<button class="covDot" data-${prefix==='cov'?'paint':'post-paint'}="${value}" style="--paint:${value}" aria-label="${name}" title="${name}"></button>`).join('')}
+ <div class="covCode"><input id="${prefix}Ink" type="color" aria-label="Elegir color personalizado" title="Elegir color personalizado"><input id="${prefix}Hex" type="text" aria-label="Color hexadecimal" maxlength="7" spellcheck="false" autocapitalize="characters"></div></div>
+ <div class="covAlign"><span>Alineación</span>${choices(prefix==='cov'?'text-align':'post-align',[['auto','Auto'],['start','Izquierda','AlignLeft'],['middle','Centro','AlignCenter'],['end','Derecha','AlignRight']],'auto')}</div>
+ <div class="covRestore">${btn(prefix+'RestorePlace','Crosshair','Restablecer posición','','quiet')}${btn(prefix+'RestoreType','RotateCcw','Restablecer estilo','','quiet')}</div>
+`
+}
+function syncType(prefix,k,l,a,position){
+ const get=id=>$(prefix+id),post=prefix==='post',col=l.color==='auto'?a.color:l.color
+ get('Font').value=l.font==='auto'?covDefaultFace(k):l.font
+ const size=l.size??a.size,slider=get('Scale')
+ slider.max=get('Px').max=covMaxSize(k)
+ slider.value=size
+ if(document.activeElement!==get('Px'))get('Px').value=size
+ slider.style.setProperty('--fill',(slider.value-slider.min)/(slider.max-slider.min)*100+'%')
+ get('Fit').hidden=!l.size||a.size===l.size||a.blank
+ get('Fit').textContent='Se ajustó a '+a.size+' px para que entre todo el texto.'
+ get('Auto').setAttribute('aria-pressed',l.color==='auto')
+ $$(post?'[data-post-paint]':'[data-paint]').forEach(n=>n.setAttribute('aria-pressed',l.color===(post?n.dataset.postPaint:n.dataset.paint)))
+ if(get('Ink').value.toUpperCase()!==col.toUpperCase())get('Ink').value=col
+ if(document.activeElement!==get('Hex'))get('Hex').value=col.toUpperCase()
+ $$(post?'[data-key="post-align"]':'[data-key="text-align"]').forEach(n=>n.setAttribute('aria-pressed',n.dataset.val===l.align))
+ get('RestorePlace').disabled=position?.x==null&&position?.y==null
+}
 function covUpdatePanel(){
- const c=cover(),l=c.lettering[covActive],a=coverAreas[covActive]
- const col=l.color==='auto'?a.color:l.color
+ const l=cover().lettering[covActive]
  $$('[data-layer]').forEach(n=>n.setAttribute('aria-pressed',n.dataset.layer===covActive))
  $('covTitle').hidden=covActive!=='title';$('covLabel').hidden=covActive!=='label'
- $('covFont').value=l.font==='auto'?covDefaultFace(covActive):l.font
- const size=l.size??a.size,slider=$('covScale')
- slider.max=$('covPx').max=covMaxSize(covActive)
- slider.value=size
- if(document.activeElement!==$('covPx'))$('covPx').value=size
- slider.style.setProperty('--fill',(slider.value-slider.min)/(slider.max-slider.min)*100+'%')
- $('covFit').hidden=!l.size||a.size===l.size||a.blank
- $('covFit').textContent='Se ajustó a '+a.size+' px para que entre todo el texto.'
- $('covAuto').setAttribute('aria-pressed',l.color==='auto')
- $$('[data-paint]').forEach(n=>n.setAttribute('aria-pressed',l.color===n.dataset.paint))
- $('covInk').value=col
- if(document.activeElement!==$('covHex'))$('covHex').value=col.toUpperCase()
- $$('[data-key="text-align"]').forEach(n=>n.setAttribute('aria-pressed',n.dataset.val===l.align))
- $('covRestorePlace').disabled=l.x===null&&l.y===null
+ syncType('cov',covActive,l,coverAreas[covActive],l)
 }
 function covSelect(k){
  covSelected=k
@@ -3389,24 +3455,29 @@ function covUpdateStyle(key,value){
  record('cov-'+covActive+'-'+key);l[key]=value
  covSelected=covActive;covRender(true)
 }
+function bindType(prefix,active,update,sync){
+ const get=id=>$(prefix+id),post=prefix==='post'
+ const on=(id,fn)=>get(id).oninput=e=>fn(e.target.value)
+ on('Font',v=>update('font',v))
+ on('Scale',v=>update('size',+v))
+ on('Px',v=>{if(v&&Number.isInteger(+v)&&+v>=10&&+v<=covMaxSize(active()))update('size',+v)})
+ get('Px').onchange=e=>{
+  if(e.target.value)update('size',clamp(Math.round(+e.target.value),10,covMaxSize(active())))
+  e.target.value=get('Scale').value
+ }
+ get('Px').onblur=sync
+ get('Auto').onclick=()=>update('color','auto')
+ on('Ink',v=>update('color',v.toUpperCase()))
+ on('Hex',v=>{const hex=v.startsWith('#')?v:'#'+v;if(covHex(hex))update('color',hex.toUpperCase())})
+ get('Hex').onblur=()=>{get('Hex').value=get('Ink').value.toUpperCase()}
+ for(const id of ['Px','Hex'])get(id).onkeydown=e=>{if(e.key==='Enter')e.target.blur()}
+ for(const el of $$(post?'[data-post-paint]':'[data-paint]'))el.onclick=()=>update('color',post?el.dataset.postPaint:el.dataset.paint)
+ for(const el of $$(post?'[data-key="post-align"]':'[data-key="text-align"]'))el.onclick=()=>update('align',el.dataset.val)
+}
 function covBindPanel(){
- const on=(id,fn)=>$(id).oninput=e=>fn(e.target.value)
  $('covTitle').onfocus=$('covLabel').onfocus=()=>covSelect(covActive)
  for(const el of $$('[data-layer]'))el.onclick=()=>{covSelect(el.dataset.layer);covPriority=covActive;$('covPage').focus({preventScroll:true})}
- on('covFont',v=>covUpdateStyle('font',v))
- on('covScale',v=>covUpdateStyle('size',+v))
- on('covPx',v=>{if(v&&Number.isInteger(+v)&&+v>=10&&+v<=covMaxSize(covActive))covUpdateStyle('size',+v)})
- $('covPx').onchange=e=>{
-  if(e.target.value)covUpdateStyle('size',clamp(Math.round(+e.target.value),10,covMaxSize(covActive)))
-  e.target.value=cover().lettering[covActive].size??coverAreas[covActive].size
- }
- $('covAuto').onclick=()=>covUpdateStyle('color','auto')
- on('covInk',v=>covUpdateStyle('color',v.toUpperCase()))
- on('covHex',v=>{const hex=v.startsWith('#')?v:'#'+v;if(covHex(hex))covUpdateStyle('color',hex.toUpperCase())})
- $('covHex').onblur=()=>{$('covHex').value=$('covInk').value.toUpperCase()}
- for(const id of ['covPx','covHex'])$(id).onkeydown=e=>{if(e.key==='Enter')e.target.blur()}
- for(const el of $$('[data-paint]'))el.onclick=()=>covUpdateStyle('color',el.dataset.paint)
- for(const el of $$('[data-key="text-align"]'))el.onclick=()=>covUpdateStyle('align',el.dataset.val)
+ bindType('cov',()=>covActive,covUpdateStyle,covUpdatePanel)
  $('covRestorePlace').onclick=()=>{record();const l=cover().lettering[covActive];l.x=l.y=null;covSelected=covActive;covRender(true)}
  $('covRestoreType').onclick=()=>{
   record();const c=cover(),l=c.lettering[covActive]
@@ -3426,6 +3497,160 @@ function covHit(x,y,touch){
   if(b&&!b.blank&&x>=b.x-pad&&x<=b.x+b.w+pad&&y>=b.y-pad&&y<=b.y+b.h+pad)return k
  }
  return null
+}
+;
+'use strict'
+// Each slide owns its editable fields. Text styling is shared across formats,
+// but a position is saved separately for the feed, square and story.
+const postKeys=['title','tag','detail','contact']
+const postEmptyLayer=()=>({font:'auto',color:'auto',size:null,align:'auto',places:{}})
+const postLayer=(f,k)=>f.lettering?.[k]??postEmptyLayer()
+function editPostLayer(k){
+ const f=currentFields(cur())
+ f.lettering??={}
+ return f.lettering[k]??=postEmptyLayer()
+}
+function validatePostText(f){
+ if(!f.lettering){delete f.lettering;return}
+ const clean={}
+ for(const k of postKeys){
+  const src=f.lettering[k]
+  if(!src||typeof src!=='object')continue
+  const l=clean[k]=postEmptyLayer()
+  if(covHex(src.color))l.color=src.color.toUpperCase()
+  if(typeof src.font==='string'&&Object.hasOwn(covFamilies,src.font))l.font=src.font
+  if(['start','middle','end'].includes(src.align))l.align=src.align
+  if(Number.isFinite(src.size))l.size=clamp(Math.round(src.size),10,covMaxSize(k))
+  for(const fmt of Object.keys(heights)){
+   const p=src.places?.[fmt]
+   if(Number.isFinite(p?.x)&&Number.isFinite(p?.y))l.places[fmt]={x:clamp(p.x,0,100),y:clamp(p.y,0,100)}
+  }
+ }
+ f.lettering=clean
+}
+let postAreas={},postSlots={},postActive='title',postSelected=null,postPriority=null,postContext=''
+function resetPostText(){
+ postActive='title';postSelected=postPriority=null;postAreas={};postSlots={};postContext=''
+}
+function postPanel(f){
+ return `<section class="postType covType" aria-label="Editar textos de la publicación">
+  <div class="segments covTabs postTabs">${postKeys.map(k=>`<button data-post-layer="${k}" aria-controls="field-${k}" aria-pressed="${postActive===k}">${fieldInfo[k][0]}</button>`).join('')}</div>
+  ${postKeys.map(k=>{const [label,max]=fieldInfo[k];return `<input id="field-${k}" type="text" data-field="${k}" aria-label="${label}" maxlength="${max}" value="${esc(f[k])}" placeholder="${label} opcional" autocomplete="off" ${postActive===k?'':'hidden'}>`}).join('')}
+  ${typeControls('post')}
+ </section>`
+}
+function postSync(){
+ if(!$('postFont')||!postAreas[postActive]||db.mode!=='post')return
+ for(const el of $$('[data-post-layer]')){
+  const k=el.dataset.postLayer
+  el.setAttribute('aria-pressed',k===postActive)
+  $('field-'+k).hidden=k!==postActive
+ }
+ const l=postLayer(currentFields(cur()),postActive)
+ syncType('post',postActive,l,postAreas[postActive],l.places[db.fmt])
+}
+function postSelect(k){
+ postSelected=k
+ if(k)postActive=k
+ const outline=$('postSelection'),b=postAreas[k],visible=b&&!b.blank
+ if(outline){
+  outline.hidden=!visible
+  if(visible){
+   const h=heights[db.fmt]
+   outline.classList.toggle('resizable',b.w>75)
+   Object.assign(outline.style,{left:b.x/10.8+'%',top:b.y*100/h+'%',width:b.w/10.8+'%',height:b.h*100/h+'%'})
+  }
+ }
+ const photos=cur().photos.length>0,hasType=!!postAreas.title
+ const tip=visible?'Arrastrá el texto para moverlo o los puntos para cambiar su tamaño.':
+  !hasType?'Arrastrá la foto para encuadrar':photos?'Arrastrá un texto para moverlo o la foto para encuadrar.':'Arrastrá un texto para moverlo.'
+ $('under').innerHTML=ic('Move',15)+tip
+ $('preview').setAttribute('aria-label',visible?fieldInfo[k][0]+' seleccionado. Usá las flechas para moverlo.':'Publicación. '+tip)
+ postSync()
+}
+function postOverlay(){
+ const key=db.id+'-'+(db.id==='carrusel'?cur().idx:'')+'-'+cur().foot
+ if(key!==postContext){postSelected=postPriority=null;postContext=key}
+ if(postAreas.title)$('preview').insertAdjacentHTML('beforeend','<div id="postSelection" aria-hidden="true" hidden><i data-edge="-1" title="Cambiar tamaño"></i><i data-edge="1" title="Cambiar tamaño"></i></div>')
+ postSelect(postSelected)
+}
+function postStyle(key,value){
+ if(postLayer(currentFields(cur()),postActive)[key]===value)return
+ record('post-'+postContext+'-'+postActive+'-'+key)
+ editPostLayer(postActive)[key]=value
+ postSelected=postPriority=postActive
+ preview()
+}
+function postBind(){
+ if(!$('postFont'))return
+ for(const b of $$('[data-post-layer]'))b.onclick=()=>{
+  postPriority=b.dataset.postLayer
+  postSelect(postPriority)
+  $('preview').focus({preventScroll:true})
+ }
+ for(const k of postKeys)$('field-'+k).onfocus=()=>{postPriority=k;postSelect(k)}
+ bindType('post',()=>postActive,postStyle,postSync)
+ $('postRestorePlace').onclick=()=>{
+  record();delete editPostLayer(postActive).places[db.fmt]
+  postSelected=postActive;preview()
+ }
+ $('postRestoreType').onclick=()=>{
+  record()
+  const l=editPostLayer(postActive)
+  Object.assign(l,postEmptyLayer(),{places:l.places})
+  postSelected=postActive;preview()
+ }
+}
+function postHit(x,y,touch){
+ const keys=[postPriority,...postKeys.slice().reverse()]
+ postPriority=null
+ for(const margin of [0,touch?40:13])for(const k of keys){
+  const b=postAreas[k]
+  if(b&&!b.blank&&x>=b.x-margin&&y>=b.y-margin&&x<=b.x+b.w+margin&&y<=b.y+b.h+margin)return k
+ }
+ return null
+}
+function postPosition(k,b,x,y){
+ editPostLayer(k).places[db.fmt]={x:clamp(100*x/(1080-b.w),0,100),y:clamp(100*y/(heights[db.fmt]-b.h),0,100)}
+}
+function postDown(e,x,y,s){
+ // Mobile browsers can retarget the middle of short strings to a nearby resize handle.
+ const exact=document.elementFromPoint(e.clientX,e.clientY)
+ const area=postAreas[postSelected]
+ const middle=area&&x>area.x+area.w*.22&&x<area.x+area.w*.78
+ const edge=middle?0:Number(exact?.dataset.edge)||0
+ const k=edge?postSelected:postHit(x,y,e.pointerType!=='mouse')
+ const el=$('preview')
+ el.focus({preventScroll:true})
+ postSelect(k)
+ if(!k)return false
+ drag={text:k,b:postAreas[k],edge,x:e.clientX,y:e.clientY,s,pointer:e.pointerId}
+ el.setPointerCapture(e.pointerId)
+ return true
+}
+function postMove(d,e){
+ const {b,edge,text:k}=d,dx=(e.clientX-d.x)*d.s,dy=(e.clientY-d.y)*d.s
+ if(!d.started){
+  if(Math.hypot(dx,dy)<3)return
+  record();d.started=true
+ }
+ if(edge){
+  const layer=editPostLayer(k),bounds={}
+  layer.size=clamp(Math.round(b.size*(1+edge*dx/Math.max(1,b.w))),10,covMaxSize(k))
+  studioText(currentFields(cur())[k],k,postSlots[k],layer,{},heights[db.fmt],bounds)
+  const a=bounds[k]
+  postPosition(k,a,b.x+(edge<0?b.w-a.w:0),b.y+(b.h-a.h)/2)
+ }else postPosition(k,b,b.x+dx,b.y+dy)
+ preview()
+}
+function postNudge(e){
+ const k=postSelected,b=postAreas[k]
+ if(!b||b.blank)return false
+ const n=e.shiftKey?10:1
+ e.preventDefault();record('move-'+postContext+'-'+k+'-'+db.fmt)
+ postPosition(k,b,b.x+(e.key==='ArrowLeft'?-n:e.key==='ArrowRight'?n:0),b.y+(e.key==='ArrowUp'?-n:e.key==='ArrowDown'?n:0))
+ preview()
+ return true
 }
 ;
 'use strict'
@@ -3815,6 +4040,7 @@ function verifyProject(d,files){
   let t=d.states[s.id];ok(t.id===s.id&&Array.isArray(t.photos))
   index(t.idx,t.photos.length);if(t.id==='collage')num(t.photos.length,2,6);else ok(t.photos.length===s.images.length)
   fields(t.fields);ok(Array.isArray(t.slides)&&t.slides.length===(t.id==='carrusel'?4:0));t.slides.forEach(fields)
+  validatePostText(t.fields);t.slides.forEach(validatePostText)
   for(const p of t.photos){checkRef(p.ref);for(const k in heights){num(p[k].x,0,100);num(p[k].y,0,100);num(p[k].z,100,400)}}
   choice(t.theme,'ink','paper');choice(t.align,'start','middle','end');choice(t.layout,0,1,2,3);choice(t.foot,'data','logo','none')
   ok(t.cap===null||typeof t.cap==='string'&&t.cap.length<=2200)
@@ -3836,7 +4062,7 @@ $('project').onchange=async e=>{
   for(let k of refsOf(data.db))if(!Object.hasOwn(photos,k)){let f=data.assets[k];loaded[k]=await readMedia(f.src,f.name);max=Math.max(max,+k.slice(1))}
   if(changed&&!confirm('¿Reemplazar los cambios actuales por el proyecto guardado?'))return
   cache.forEach(u=>URL.revokeObjectURL(u));cache.clear();$('side').replaceChildren()
-  media=loaded;seq=max;db=data.db;window.setPictosState?.(data.pictograms);clearVideo();resetCoverSession();hist=[];future=[];lastEdit='';changed=false;refresh();note('Proyecto abierto.')
+  media=loaded;seq=max;db=data.db;window.setPictosState?.(data.pictograms);clearVideo();resetCoverSession();resetPostText();hist=[];future=[];lastEdit='';changed=false;refresh();note('Proyecto abierto.')
  })
 }
 function raster(canvas,type){
@@ -3896,6 +4122,8 @@ async function exportFiles(many){
 $('download').onclick=()=>exportFiles(false)
 $('zip').onclick=()=>exportFiles(true)
 $('help').onclick=()=>openDialog('Cómo usar el estudio',`<h3>Publicaciones</h3><p>Elegí una plantilla y reemplazá las fotos de muestra generadas con IA por fotos propias. Podés soltarlas en el editor. Arrastrá la imagen para encuadrar o aumentá el zoom. Cada formato conserva su recorte.</p>
+<h3>Textos de la publicación</h3><p>Seleccioná Título, Antetítulo, Descripción o Contacto en el panel o tocá un texto en la imagen. Para moverlo, arrastralo o usá las flechas. Con Mayús y las flechas avanza de a 10 píxeles. Los dos puntos de los extremos cambian el tamaño. También podés escribir un valor en píxeles, elegir la tipografía, el color y la alineación.</p>
+<p>Los tres formatos comparten el estilo de cada texto y guardan su posición por separado. Cada placa del carrusel tiene sus propios textos y ajustes. Si dos textos se superponen, elegí el que querés mover en el panel. Para recuperar la ubicación o el estilo de la plantilla, usá los controles de restablecimiento del texto seleccionado.</p>
 <h3>Portadas de reels</h3><p>En Portadas, subí un video, elegí el fotograma y confirmá la selección. Tocá Título o Subtítulo para editar cada texto, su tipografía, tamaño, alineación y color. También podés seleccionarlos directamente en la portada. Arrastrá los puntos de los extremos para cambiar el tamaño. Para mover los textos, arrastralos o usá las flechas para moverlos píxel a píxel. Con Mayús y las flechas se mueven de a 10 px. Cada plantilla recuerda sus posiciones. Tocá el fondo para ocultar la selección. La vista Perfil muestra el recorte central. Al descargar se conserva la portada vertical de 1080 × 1920 px. El proyecto conserva el fotograma sin incluir todo el video.</p><h3>Collage y carrusel</h3><p>Para un collage, subí entre 2 y 6 fotos. Para un carrusel, usá 4. Tocá una miniatura para editarla. El ZIP del carrusel incluye las cuatro placas en orden y en la proporción elegida. En las demás plantillas incluye los tres tamaños.</p>
 <h3>Marca de agua</h3><p>Agregá una o varias fotos. Elegí logo, isotipo o un PNG propio. Ajustá la posición en la foto y revisá el resultado de cada encuadre. La marca se aplica en la misma posición relativa a todo el lote. Para usarla en una plantilla, activá «Agregar marca de agua» en «Más ajustes».</p>
 <h3>Videos</h3><p>En Marca de agua elegí Videos. Cargá un clip, ubicá la firma y revisá el resultado con el reproductor. Desde el HTML se genera MP4 de alta calidad en navegadores compatibles. Para un máster sin pérdida o clips de 10 bits en Windows, abrí Abrir-ALTEZZA.cmd desde la carpeta extraída y elegí Agregar videos. El proyecto guarda los ajustes, sin incluir el archivo de video.</p>
